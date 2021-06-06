@@ -152,10 +152,21 @@ In the map, we maintain the buckets and the hashing function as follows:
         Hash hasher;
 ```
 
-A unique_ptr represents a unique, owning handle to a pointer. It follows RAII and hence can be used to automatically clean up the pointer it holds. In this case, we maintain a vector of unique pointers to buckets. The vector itself contains only the unique pointers and hence is small in size. The pointers
+A unique_ptr represents a unique, owning handle to a pointer. It follows RAII and hence can be used to automatically clean up the pointer it holds. In this case, we maintain a vector of unique pointers to buckets. The vector itself contains only the unique pointers and hence is small in size. The unique pointers point to buckets allocated on the heap. Again the vector itself is cleaned up using RAII, also cleaning up the buckets with the unique_ptr handles. Automatic memory deallocation using RAII FTW!
 
+A map is initialized as follows:
+```C++    
+    public:
+        map(unsigned int number_of_buckets = 19, Hash hasher_ = Hash())
+            : buckets(number_of_buckets), hasher(hasher_)
+        {
+            for (int i{0}; i != number_of_buckets; ++i)
+            {
+                buckets[i].reset(new bucket);
+            }        
+```
 
-Next, we have a bucket loop method in the map:
+Next, we have a bucket lookup method for the map:
 ```C++
     private:
         bucket &get_bucket(Key const &key) const
@@ -164,7 +175,7 @@ Next, we have a bucket loop method in the map:
             return *buckets[bucket_index];
         }
 ```
-As mentioned above, since this is a read operation, this doesn't require exclusisivity.
+As mentioned above, since this is a read operation, this doesn't require exclusivity.
 
 Finally, we define the public interface for the map:
 ```C++
@@ -188,3 +199,5 @@ Finally, we define the public interface for the map:
         }
     };
 ```
+
+This concludes our discussion of the concurrent, thread-safe map implementation.
