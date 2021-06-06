@@ -1,6 +1,7 @@
 ## Concurrent map implemented as a thread-safe hashtable with fine-grained locking.
 
 The complete implementation is presented here: https://github.com/arindas/silicondb/blob/main/include/silicondb/map.h
+
 Here are the tests: https://github.com/arindas/silicondb/blob/main/test/map.cc
 
 First, we need to evaluate the different data structures that we can consider for the concurrent map:
