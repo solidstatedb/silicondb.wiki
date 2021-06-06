@@ -118,7 +118,7 @@ Finally we implement the public interface for the bucket:
             // overwrites the old mapping with the new value.
             void put(Key const &key, Value const &value)
             {
-                std::shared_lock<std::shared_mutex> lock(mutex);
+                std::unique_lock<std::shared_mutex> lock(mutex);
                 bucket_iterator const entry = find_entry_for(key);
 
                 if (entry == data.end())
@@ -131,7 +131,7 @@ Finally we implement the public interface for the bucket:
             // key, if present, from the bucket data.
             void unmap(Key const &key)
             {
-                std::shared_lock<std::shared_mutex> lock(mutex);
+                std::unique_lock<std::shared_mutex> lock(mutex);
                 bucket_iterator const entry = find_entry_for(key);
 
                 if (entry != data.end())
@@ -140,9 +140,14 @@ Finally we implement the public interface for the bucket:
         };
 ```
 
-In each of these methods we acquire a shared lock with:
+In the reader method that is get() we acquire a shared lock with:
 ```C++
 std::shared_lock<std::shared_mutex> lock(mutex);
+```
+
+Int the writer methods, put() and unmap(), we acquire a unique lock with:
+```C++
+std::unique_lock<std::shared_mutex> lock(mutex);
 ```
 
 The lock is automatically released when their respective enclosing scopes end. In this case, when their enclosing functions exist.
