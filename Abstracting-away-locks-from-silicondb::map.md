@@ -243,7 +243,7 @@ However, our primary objective was to abstract away locks from `silicondb::map` 
 # Abstracting away locks
 
 We remove all mutexes from our bucket definition within silicondb::map. It greatly simplifies to this:
-```
+```C++
 // map: threadsafe map implemented as a hash table.
     template <typename Key, typename Value, typename Hash = std::hash<Key>>
     class map
