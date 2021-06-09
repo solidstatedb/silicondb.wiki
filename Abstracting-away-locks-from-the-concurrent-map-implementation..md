@@ -1,4 +1,4 @@
-## Abstracting away locks from the shared::mutex locked, map implementation to a fine grain locked singly linked list.
+## Abstracting away locks from the shared::mutex locked map implementation to an internal fine grain locked singly linked list.
 
 One of our driving design decisions for the concurrent map was to specify the bucket as the unit of data for locking. On careful inspection, we observe that we can further enable concurrency by using a custom thread-safe, fine grain locked data structure for our buckets.
 
