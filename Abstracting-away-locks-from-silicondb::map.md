@@ -239,7 +239,7 @@ The follow the lock acquisition as described in the previous section with the di
 As described above, we first acquire a lock on the current node. We check if the next node exists. If it exists, we acquire a lock
 on it. Then we check its data member with the given predicate. If the predicate returns true, we delete the node and unlock the lock
 acquired for the currently deleted node. We continue looping through this process as long as the data members in the next nodes meet
-the deletion criteria. Only when we find a "next" node with a data member rejected by the predicted, we release the lock on the
+the deletion criteria. Only when we find a "next" node with a data member rejected by the predicate, we release the lock on the
 current node and move on.
 
 This concludes our list implementation. (Irrelevant portions were committed for brevity.)
