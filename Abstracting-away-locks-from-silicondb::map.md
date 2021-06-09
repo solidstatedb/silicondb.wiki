@@ -36,7 +36,7 @@ Now let's design the data structure to enable fine-grained locking.
 --> : next pointer
 
 ^ indicates that the node is in stack memory. Its absence indicates that
-the node is in head memory.
+the node is in heap memory.
 ```
 
 In our design every node has the following data elements:
