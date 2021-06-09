@@ -50,7 +50,7 @@ The head of the list is a sentinel node that contains only a lock and no data.
 To eliminate the need for a special head case in different list operations.
 
 ### Why do we need to need to associate every node in the list with a shared mutex?
-As hinted at by the name, the shared mutex is used to lock on to the sublist starting from that node. Reader threads obtain
+As hinted at by the name `node::subl_mtx`, the shared mutex is used to lock on to the sublist starting from that node. Reader threads obtain
 a shared lock while writer threads obtain a unique lock to support multi-read, single-write operations. This enables
 every thread to maintain a consistent copy of the sublist they are traversing and allow safe modification of the sublist.
 
