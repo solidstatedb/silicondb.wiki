@@ -172,7 +172,7 @@ After this, we implement the reader operations
         }
 ```
 
-### `list::find_first_if()`
+#### `list::find_first_if()`
 ```C++
     private:
         template <typename Predicate>
@@ -200,7 +200,7 @@ After this, we implement the reader operations
 The reader functions operate locks similarly. The only point of their difference being how they exit the function.
 The follow the lock acquisition as described in the previous section with the diagram.
 
-### `list::remove_if()`
+#### `list::remove_if()`
 ```C++
     public:
         template <typename Predicate>
