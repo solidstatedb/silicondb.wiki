@@ -50,7 +50,7 @@ The head of the list is a sentinel node that contains only a lock and no data.
 To eliminate the need for a special head case in different list operations.
 
 ### Why do we need to need to associate every node in the list with a shared mutex?
-The shared_mutex acts as a locked gate, allowing threads to pass through it only when locked. The linked list in effect behaves
+The shared_mutex acts as a locked gate, allowing threads to pass through it only when unlocked. The linked list in effect behaves
 as a corridor with multiple gates in it. If a gate closes behind you, you can still proceed. You only stop when a gate closes
 in front of you. The act of walking in the corridor maps to list traversal for a thread, and locked gates are shared_mutexes.
 shared_mutexes support multiple readers and a single writer.
