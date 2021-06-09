@@ -275,7 +275,7 @@ We remove all mutexes from our bucket definition within silicondb::map. It great
 ...
 ```
 
-Instead of returning an iterator, we return a shared_ptr to the (key, value) entry stored in the bucket, which allows modification to the value stored. Since this is safe only for internal usage, we keep it private to the bucket struct.
+Instead of returning an iterator, we return a shared_ptr to the (key, value) entry stored in the bucket, which allows modification to the value stored. Since this is safe only for internal usage, we keep it private to the bucket class.
 
 Next we refactor our bucket public operations to use this method:
 
