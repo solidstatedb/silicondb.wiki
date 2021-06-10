@@ -144,16 +144,15 @@ Now we implement our list operations:
         void push_front(T const &value)
         {
             std::unique_ptr<node> node_created{new node(value)};
-            std::lock_guard<std::shared_mutex> lk(head.subl_mtx);
+            std::unique_lock<std::shared_mutex> lk(head.subl_mtx);
 
             node_created->next = std::move(head.next);
             head.next = std::move(node_created);
         }
 ```
 
-Since the next pointer is stored in a `unique_ptr`, we require move operations. The lock_guard here is equivalent to a unique_lock.
-We obtain a unique lock to the head sentinel node. So that we can move `head.next` out of it. Once the new node is initialized, we move
-the new node into `node.next`. Following, RAII semantics, lock_guard releases the lock when the function exits.
+Since the next pointer is stored in a `unique_ptr`, we require move operations. We obtain a unique lock to the head sentinel node. So that we can move `head.next` out of it. Once the new node is initialized, we move
+the new node into `node.next`. Following, RAII semantics, `lk` releases the lock when the function exits.
 
 After this, we implement the reader operations
 
