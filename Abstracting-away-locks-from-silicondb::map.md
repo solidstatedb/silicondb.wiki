@@ -1,6 +1,6 @@
 ## Abstracting away locks from the shared::mutex locked map implementation to an internal fine-grain locked singly linked list.
 
-- Complete linked list implementation: [include/silicondb/list.h](https://github.com/solidstatedb/silicondb/blob/e7cf87649f201a1f502dd8430ccd70a1b9d3c6bb/include/silicondb/list.h)
+- Complete linked list implementation: [include/silicondb/list.h](https://github.com/solidstatedb/silicondb/blob/ec6842aea1d0772c68d9b321929c351e5c724a09/include/silicondb/list.h)
 - Tests for the linked list: [test/list.cc](https://github.com/solidstatedb/silicondb/blob/e7cf87649f201a1f502dd8430ccd70a1b9d3c6bb/test/list.cc)
 - Map using this list implementation: [include/silicondb/map.h](https://github.com/solidstatedb/silicondb/blob/e7cf87649f201a1f502dd8430ccd70a1b9d3c6bb/include/silicondb/map.h)
 - Updated tests for the map: [test/map.cc](https://github.com/solidstatedb/silicondb/blob/e7cf87649f201a1f502dd8430ccd70a1b9d3c6bb/test/map.cc)
