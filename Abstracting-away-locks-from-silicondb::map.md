@@ -242,7 +242,7 @@ acquired for the currently deleted node. We continue looping through this proces
 the deletion criteria. Only when we find a "next" node with a data member rejected by the predicate, we release the lock on the
 current node and move on.
 
-This concludes our list implementation. (Irrelevant portions were committed for brevity.)
+This concludes our list implementation. (Irrelevant portions were omitted for brevity.)
 
 However, our primary objective was to abstract away locks from `silicondb::map`  We discuss that in the next section.
 
