@@ -95,7 +95,7 @@ copy next locks and pointer to current and move on.
   - obtain the new next node. lock on it and follow the steps mentioned above.
   - only if the next node is not to be deleted, we unlock the lock on the current node.
   - copy the next node lock and next node pointer to current and move ahead.
-- If it is a read operation (on the next node)
+- If it is a read operation (on the next node),
   - we release the current node lock
   - operate on the next nodes data as required
   - copy the next node lock and pointer to the current node and move on.
