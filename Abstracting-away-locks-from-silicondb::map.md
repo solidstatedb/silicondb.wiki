@@ -89,13 +89,13 @@ copy next locks and pointer to current and move on.
 - Since we have a lock on the current node, it is guaranteed this node will not be deleted.
 - We check if the next node exists. If not we exit. If it exists, we try to obtain a lock on the next node.
 - Once we obtain a lock on the next node, it's guaranteed it won't be modified.
-- Now if it's a deletion operation,
+- Now if it's a deletion operation (on the next node),
   - we still hold the lock on the current node
   - Delete the next node.
   - obtain the new next node. lock on it and follow the steps mentioned above.
   - only if the next node is not to be deleted, we unlock the lock on the current node.
   - copy the next node lock and next node pointer to current and move ahead.
-- If it is a read operation
+- If it is a read operation (on the next node)
   - we release the current node lock
   - operate on the next nodes data as required
   - copy the next node lock and pointer to the current node and move on.
