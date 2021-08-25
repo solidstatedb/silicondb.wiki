@@ -1,4 +1,4 @@
-![silicondb logo](https://github.com/arindas/silicondb/blob/main/.github/logo.jpg)
+![silicondb logo](https://github.com/solidstatedb/silicondb/blob/main/assets/logo.jpg)
 
 # Overview
 silicondb was a project created to understand how modern NoSQL scalable distributed databases work. In particular, the author intends to learn implementing lock-free data structures, log-structured merge trees, column-oriented data storage, Merkle trees and data replication at scale.
