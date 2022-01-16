@@ -16,7 +16,7 @@ on the entire array to protect data consistency. This almost squanders all oppor
 
 Finally, we evaluate a hash table. In the case of a hash table, the bucket lookup operation for a given key is implicitly thread-safe since it is determined by the hash value of the key. Next, we consider adding elements in the hash bucket. In this case, a shared lock that allows multiple readers and a single writer to access the bucket suffices. The bucket may be implemented as a linked list.
 
-In the following sections, lets use elaborarate the relevant implementation details:
+In the following sections, let us elaborate the relevant implementation details:
 
 ```c++
 template <typename Key, typename Value, typename Hash = std::hash<Key>>
